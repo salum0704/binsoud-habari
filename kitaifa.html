@@ -1330,6 +1330,7 @@
   ========================== -->
 
   <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 
     import {
       initializeApp
@@ -2311,7 +2312,7 @@
 
     async function loadArticles(){
       try{
-        const snapshot = await getDocs(collection(db,"articles"));
+        const snapshot = await getCachedSnapshot(db,"articles");
 
         const allArticles = snapshot.docs.map(doc => ({
           __id:doc.id,
