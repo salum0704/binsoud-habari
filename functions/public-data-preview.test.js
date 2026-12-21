@@ -116,3 +116,32 @@ test("legacy article fields and safe media object aliases are preserved", () => 
   assert.equal(result.videos[0].video, "https://example.test/video.mp4");
   assert.equal(result.videos[0].youtube, "https://youtube.com/watch?v=abc");
 });
+
+
+test("all supported date aliases preserve Firestore timestamp values", () => {
+  const firestoreTimestamp = { seconds: 1700000000, nanoseconds: 0 };
+  const result = buildPublicData({
+    articles: [{
+      id: "dated-article",
+      date: firestoreTimestamp,
+      publishDate: firestoreTimestamp,
+      publishedAt: firestoreTimestamp,
+      created_at: firestoreTimestamp,
+      updatedAt: firestoreTimestamp,
+      timestamp: firestoreTimestamp
+    }],
+    videos: [{
+      id: "dated-video",
+      date: firestoreTimestamp,
+      publishedAt: firestoreTimestamp,
+      created_at: firestoreTimestamp
+    }]
+  });
+  const expected = "2023-11-14T22:13:20.000Z";
+  for (const field of ["date", "publishDate", "publishedAt", "created_at", "updatedAt", "timestamp"]) {
+    assert.equal(result.articles[0][field], expected, field);
+  }
+  for (const field of ["date", "publishedAt", "created_at"]) {
+    assert.equal(result.videos[0][field], expected, field);
+  }
+});
