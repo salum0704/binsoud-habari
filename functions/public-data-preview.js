@@ -23,7 +23,7 @@ const ARTICLE_FIELDS = [
   "videoFile", "videoFileUrl", "videoFileURL", "videoSrc", "videoSource",
   "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl", "youtube", "youtube_id",
   "videoId", "video_id", "mediaUrl", "mediaURL", "media_url", "fileUrl",
-  "fileURL", "file_url", "downloadURL", "downloadUrl", "attachmentUrl"
+  "fileURL", "file_url", "downloadURL", "downloadUrl", "attachmentUrl", "url"
 ];
 
 const VIDEO_FIELDS = [
@@ -107,7 +107,7 @@ function cleanRecord(record, fields) {
  * their own stricter filter after loading this safe public subset.
  */
 function isPublicArticle(record) {
-  if (record.isPublished === false) return false;
+  if (record.isPublished === false || record.published === false) return false;
   const status = String(record.status ?? "").trim().toLowerCase();
   return status === "" || PUBLIC_STATUSES.has(status);
 }
