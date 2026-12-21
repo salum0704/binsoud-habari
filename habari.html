@@ -762,6 +762,7 @@
   </footer>
 
   <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 
     import {
@@ -1298,7 +1299,7 @@
             }
           }
 
-          const snapshot = await getDocs(collection(db,collectionName));
+          const snapshot = await getCachedSnapshot(db,collectionName);
           let found = null;
 
           snapshot.forEach(item => {
@@ -1463,7 +1464,7 @@
         const allStories = [];
 
         for (const collectionName of collections) {
-          const snapshot = await getDocs(collection(db,collectionName));
+          const snapshot = await getCachedSnapshot(db,collectionName);
 
           snapshot.forEach(item => {
             if (item.id === currentId) return;
@@ -1548,7 +1549,7 @@
         breakingArticles = [];
 
         for (const collectionName of collections) {
-          const snapshot = await getDocs(collection(db,collectionName));
+          const snapshot = await getCachedSnapshot(db,collectionName);
 
           snapshot.forEach(item => {
             const data = item.data();
@@ -1614,7 +1615,7 @@
         searchArticles = [];
 
         for (const collectionName of collections) {
-          const snapshot = await getDocs(collection(db,collectionName));
+          const snapshot = await getCachedSnapshot(db,collectionName);
 
           snapshot.forEach(item => {
             const data = item.data();
