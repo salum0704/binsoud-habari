@@ -58,3 +58,30 @@ test("visibility policy keeps current explicit accepted statuses", () => {
   }
   assert.equal(isPublicArticle({ status: "pending" }), false);
 });
+
+test("legacy public presentation aliases survive the allowlist", () => {
+  const result = buildPublicData({
+    articles: [{
+      id: "legacy1",
+      headline: "Kichwa cha zamani",
+      excerpt: "Muhtasari",
+      imageURL: "https://example.test/cover.jpg",
+      authorName: "Mwandishi",
+      publishedAt: "2026-12-20T10:00:00.000Z",
+      adminEmail: "private@example.test"
+    }],
+    videos: [{
+      id: "legacy-video",
+      youtubeId: "abc123",
+      thumbnailURL: "https://example.test/thumb.jpg",
+      downloadURL: "https://example.test/video.mp4",
+      adminEmail: "private@example.test"
+    }]
+  });
+  assert.equal(result.articles[0].headline, "Kichwa cha zamani");
+  assert.equal(result.articles[0].imageURL, "https://example.test/cover.jpg");
+  assert.equal(result.articles[0].authorName, "Mwandishi");
+  assert.equal(result.videos[0].youtubeId, "abc123");
+  assert.equal(result.videos[0].thumbnailURL, "https://example.test/thumb.jpg");
+  assert.equal("adminEmail" in result.videos[0], false);
+});
