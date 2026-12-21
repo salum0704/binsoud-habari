@@ -283,6 +283,7 @@ main{padding-top:18px}.page-header{padding:22px 0 18px}
 </footer>
 
 <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 
 import {initializeApp} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 
@@ -898,7 +899,7 @@ content.classList.add("hidden");
 empty.classList.add("hidden");
 error.classList.add("hidden");
 
-const snapshot=await getDocs(collection(db,"videos"));
+const snapshot=await getCachedSnapshot(db,"videos");
 
 allVideos=snapshot.docs.map(documentSnapshot=>({
 
