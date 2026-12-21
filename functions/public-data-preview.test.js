@@ -85,3 +85,33 @@ test("legacy public presentation aliases survive the allowlist", () => {
   assert.equal(result.videos[0].thumbnailURL, "https://example.test/thumb.jpg");
   assert.equal("adminEmail" in result.videos[0], false);
 });
+
+test("legacy article fields and safe media object aliases are preserved", () => {
+  const result = buildPublicData({
+    articles: [{
+      id: "legacy-media",
+      name: "Jina la habari",
+      body: "Maudhui",
+      article: "Maudhui mbadala",
+      text: "Maandishi",
+      details: "Maelezo",
+      createdBy: "Mhariri",
+      published: false,
+      category: ["Kitaifa", "Habari"],
+      audio: { url: "https://example.test/audio.mp3", privateToken: "must-not-leak" },
+      image: { src: "https://example.test/image.jpg", privateToken: "must-not-leak" }
+    }],
+    videos: [{
+      id: "legacy-video-fields",
+      video: { downloadURL: "https://example.test/video.mp4", privateToken: "must-not-leak" },
+      youtube: "https://youtube.com/watch?v=abc"
+    }]
+  });
+  assert.equal(result.articles.length, 1);
+  assert.deepEqual(result.articles[0].category, ["Kitaifa", "Habari"]);
+  assert.equal(result.articles[0].audio, "https://example.test/audio.mp3");
+  assert.equal(result.articles[0].image, "https://example.test/image.jpg");
+  assert.equal("privateToken" in result.articles[0], false);
+  assert.equal(result.videos[0].video, "https://example.test/video.mp4");
+  assert.equal(result.videos[0].youtube, "https://youtube.com/watch?v=abc");
+});
