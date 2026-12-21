@@ -326,6 +326,8 @@ import {
 import {
   getFirestore,
   collection,
+  query,
+  where,
   getDocs,
   getDoc,
   doc,
@@ -653,9 +655,12 @@ async function loadAudio() {
   $("audioList").textContent = "Inapakia audio...";
 
   try {
-    const snapshot = await getDocs(
-      collection(db, "articles")
+    // Soma audio pekee badala ya kupakua nyaraka zote za /articles.
+    const audioQuery = query(
+      collection(db, "articles"),
+      where("category", "==", "Audio")
     );
+    const snapshot = await getDocs(audioQuery);
 
     audioRecords = snapshot.docs
       .map(item => ({
