@@ -392,6 +392,7 @@ footer h3{margin-bottom:10px}
 </footer>
 
 <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 import {
   getFirestore, collection, getDocs
@@ -1011,7 +1012,7 @@ async function loadVideoNews() {
 
   videosRequest = (async () => {
     try {
-      const snapshot = await getDocs(collection(db,"videos"));
+      const snapshot = await getCachedSnapshot(db,"videos");
 
       videos = snapshot.docs.map(doc => ({
         id:doc.id,
