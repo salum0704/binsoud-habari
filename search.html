@@ -1195,7 +1195,8 @@ async function loadArticles(){
         id:doc.id,
         ...doc.data()
 
-      }));
+      }))
+      .filter(article => article.status === "published");
 
 
     articles.sort(
