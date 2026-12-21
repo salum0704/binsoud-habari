@@ -73,7 +73,7 @@ function cleanRecord(record, fields) {
   for (const field of fields) {
     if (!Object.prototype.hasOwnProperty.call(record, field)) continue;
     const value = record[field];
-    if (["date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt", "updated_at", "timestamp"].includes(field)) {
+    if (["date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt", "updated_at", "timestamp"].includes(field) && value && typeof value === "object") {
       result[field] = timestampToIso(value);
     } else if (value == null || ["string", "number", "boolean"].includes(typeof value)) {
       result[field] = value;
