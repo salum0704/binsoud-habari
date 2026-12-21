@@ -1035,6 +1035,7 @@
   <!-- FIREBASE -->
 
   <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 
     import {
       initializeApp
@@ -1718,7 +1719,7 @@
       errorBox.classList.add("hidden");
 
       try {
-        const snapshot = await getDocs(collection(db, "articles"));
+        const snapshot = await getCachedSnapshot(db, "articles");
 
         mazingiraArticles = snapshot.docs
           .map(doc => ({
