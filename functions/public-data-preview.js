@@ -15,7 +15,7 @@ const ARTICLE_FIELDS = [
   "pictureUrl", "img", "thumbnail", "thumbnailURL", "thumbnailUrl", "urlImage",
   "author", "authorName", "byline", "reporter", "writer", "createdBy",
   "status", "isPublished", "published", "date", "publishDate", "publishedAt",
-  "createdAt", "created_at", "updatedAt", "timestamp", "readTime", "read_time",
+  "createdAt", "created_at", "updatedAt", "updated_at", "timestamp", "readTime", "read_time",
   "readingTime", "audioUrl", "audioURL", "audio_url", "audio", "audioLink",
   "audio_link", "audioFile", "audioFileUrl", "audioFileURL", "audioSrc",
   "audioSource", "soundUrl", "sound", "podcastUrl", "podcast", "audioTopic",
@@ -30,7 +30,7 @@ const VIDEO_FIELDS = [
   "title", "headline", "name", "description", "intro", "content", "category",
   "categoryName", "category_name", "author", "authorName", "byline", "reporter",
   "date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt",
-  "timestamp", "thumbnail", "thumbnailUrl", "thumbnailURL", "image", "imageUrl",
+  "timestamp", "updated_at", "thumbnail", "thumbnailUrl", "thumbnailURL", "image", "imageUrl",
   "imageURL", "image_url", "poster", "videoUrl", "videoURL", "video_url", "video",
   "videoLink", "video_link", "videoFile", "videoFileUrl", "videoFileURL",
   "videoSrc", "videoSource", "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl",
@@ -73,7 +73,7 @@ function cleanRecord(record, fields) {
   for (const field of fields) {
     if (!Object.prototype.hasOwnProperty.call(record, field)) continue;
     const value = record[field];
-    if (field === "createdAt" || field === "updatedAt") {
+    if (["date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt", "updated_at", "timestamp"].includes(field)) {
       result[field] = timestampToIso(value);
     } else if (value == null || ["string", "number", "boolean"].includes(typeof value)) {
       result[field] = value;
