@@ -27,6 +27,16 @@ Branch hii imetokana na main commit `460f0d3b15397fe7af4c063b8621d63736a4e32f`. 
 6. Kuendesha export kamili mara kwa mara kunaweza kuongeza Firestore reads badala ya kuzipunguza.
 7. Kuondoa fallback ya Firestore kabla JSON haijathibitishwa kutafanya kurasa zishindwe pale faili la JSON linapokosekana au kuchelewa.
 
+## Kazi iliyoongezwa kwenye branch ya majaribio
+
+- `functions/public-data-preview.js` ni helper safi ya kubadilisha rekodi za mfano kuwa data ya umma; haina Firebase import wala kuandika faili.
+- Inatumia allowlist ya fields kwa articles na videos, hivyo `adminEmail`, `authorId` na fields zisizoorodheshwa hazitoki.
+- Articles zenye `pending`, `rejected`, status nyingine isiyoruhusiwa, au `isPublished:false` zinaondolewa. Status tupu inabaki kwa sababu baadhi ya kurasa za sasa huihesabu kuwa ya umma; kurasa zenye filter kali zaidi bado zinapaswa kutumia filter yao.
+- Videos hazichujwi kwa status, kulingana na sera ya sasa kwamba video zilizohifadhiwa na admin huonekana mara moja.
+- Audio bado inawakilishwa ndani ya `articles` na fields zake `audioUrl`/`imageUrl` zimehifadhiwa.
+- `functions/public-data-preview.test.js` ina majaribio ya status, audio, video, faragha, timestamp na duplicate IDs. Kuendesha: `node --test functions/public-data-preview.test.js` kutoka root ya repo.
+- Hizi ni helper na test tu; hakuna generator ya kusoma Firestore, hakuna JSON ya umma iliyochapishwa, na hakuna ukurasa wa umma uliobadilishwa. Majaribio bado yanahitaji kuendeshwa kwenye mazingira ya Node kabla ya kuendelea.
+
 ## Mpango salama wa utekelezaji
 
 ### Awamu ya 1 — mkataba wa data
