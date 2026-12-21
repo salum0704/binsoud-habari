@@ -598,7 +598,8 @@ function articleUrl(article) {
 
 /* CACHE YA HABARI */
 
-const ARTICLES_CACHE_KEY = "binsoud_habari_articles_cache_v1";
+const ARTICLES_CACHE_KEY = "binsoud_habari_articles_cache_v2";
+const ARTICLES_CACHE_TTL = 3 * 60 * 1000;
 
 function sortArticles() {
   articles.sort((a,b) =>
@@ -612,14 +613,17 @@ function loadCachedArticles() {
     if (!cached) return false;
 
     const parsed = JSON.parse(cached);
-    if (!Array.isArray(parsed) || !parsed.length) return false;
+    if (!parsed || !Array.isArray(parsed.articles) || !parsed.articles.length) {
+      return false;
+    }
 
-    articles = parsed.filter(isPublished);
+    articles = parsed.articles.filter(isPublished);
     sortArticles();
     renderAll();
     setupBreakingNews();
 
-    return true;
+    return Number.isFinite(parsed.savedAt) &&
+      Date.now() - parsed.savedAt < ARTICLES_CACHE_TTL;
   } catch (error) {
     console.warn("Cache ya habari haikusomeka:", error);
     return false;
@@ -640,7 +644,10 @@ async function loadArticles() {
       sortArticles();
 
       try {
-        localStorage.setItem(ARTICLES_CACHE_KEY, JSON.stringify(articles));
+        localStorage.setItem(ARTICLES_CACHE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          articles
+        }));
       } catch (error) {
         console.warn("Cache haikuhifadhiwa:", error);
       }
@@ -1304,8 +1311,7 @@ if (radioAudio && radioToggle && radioStatus) {
 renderDate();
 year.textContent = new Date().getFullYear();
 
-loadCachedArticles();
-loadArticles();
+if (!loadCachedArticles()) loadArticles();
 loadVideoNews();
 
 window.addEventListener("pageshow",event => {
@@ -1313,10 +1319,9 @@ window.addEventListener("pageshow",event => {
   year.textContent = new Date().getFullYear();
 
   if (event.persisted) {
-    loadCachedArticles();
-    loadArticles();
+    if (!loadCachedArticles()) loadArticles();
     loadVideoNews();
-      }
+  }
 });
 </script>
   <script type="module" src="assets/ads.js"></script>
