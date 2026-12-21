@@ -27,15 +27,16 @@ const ARTICLE_FIELDS = [
 ];
 
 const VIDEO_FIELDS = [
-  "title", "headline", "description", "intro", "content", "category",
+  "title", "headline", "name", "description", "intro", "content", "category",
   "categoryName", "category_name", "author", "authorName", "byline", "reporter",
   "date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt",
   "timestamp", "thumbnail", "thumbnailUrl", "thumbnailURL", "image", "imageUrl",
-  "imageURL", "image_url", "poster", "videoUrl", "videoURL", "video_url",
-  "videoLink", "video_link", "youtubeID", "youtubeId", "youtubeURL",
-  "youtubeUrl", "youtube_id", "videoId", "video_id", "mediaUrl", "mediaURL",
+  "imageURL", "image_url", "poster", "videoUrl", "videoURL", "video_url", "video",
+  "videoLink", "video_link", "videoFile", "videoFileUrl", "videoFileURL",
+  "videoSrc", "videoSource", "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl",
+  "youtube", "youtube_id", "videoId", "video_id", "mediaUrl", "mediaURL",
   "media_url", "fileUrl", "fileURL", "file_url", "downloadUrl", "downloadURL",
-  "download_url", "url"
+  "download_url", "attachmentUrl", "url"
 ];
 
 const PUBLIC_STATUSES = new Set(["published", "publish", "active", "live", "true"]);
