@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import { getCachedSnapshot } from "./firestore-cache.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCFpSNTqw9ljOFkxA-szNcNi-HmVKZU-7I",
@@ -247,12 +248,7 @@ function renderSponsored(element, ads) {
 
 async function loadAdvertisements() {
   try {
-    const adsQuery = query(
-      collection(db, "advertisements"),
-      where("active", "==", true)
-    );
-
-    const snapshot = await getDocs(adsQuery);
+    const snapshot = await getCachedSnapshot(db, "advertisements", 60000);
 
     const ads = snapshot.docs
       .map(doc => ({
