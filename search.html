@@ -872,6 +872,8 @@
 
 <script type="module">
 
+    import { getCachedSnapshot } from "./assets/firestore-cache.js";
+
 
 /* =========================
    FIREBASE
@@ -1184,14 +1186,7 @@ async function loadArticles(){
      * Tunachukua published tu.
      */
 
-    const q = query(
-      collection(db,"articles"),
-      where("status","==","published")
-    );
-
-
-    const snapshot =
-      await getDocs(q);
+    const snapshot = await getCachedSnapshot(db, "articles");
 
 
     articles =
