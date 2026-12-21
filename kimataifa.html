@@ -1654,6 +1654,7 @@ header {
   ========================== -->
 
   <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 
     import {
       initializeApp
@@ -3095,7 +3096,7 @@ header {
           moreWrap.classList.add("hidden");
         }
 
-        const snapshot = await getDocs(collection(db, "articles"));
+        const snapshot = await getCachedSnapshot(db, "articles");
         const articles = [];
 
         snapshot.forEach(doc => {

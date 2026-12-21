@@ -392,9 +392,10 @@ footer h3{margin-bottom:10px}
 </footer>
 
 <script type="module">
+import { getCachedSnapshot } from "./assets/firestore-cache.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs
+  getFirestore, collection
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -598,7 +599,8 @@ function articleUrl(article) {
 
 /* CACHE YA HABARI */
 
-const ARTICLES_CACHE_KEY = "binsoud_habari_articles_cache_v1";
+const ARTICLES_CACHE_KEY = "binsoud_habari_articles_cache_v2";
+const ARTICLES_CACHE_TTL = 3 * 60 * 1000;
 
 function sortArticles() {
   articles.sort((a,b) =>
@@ -612,14 +614,17 @@ function loadCachedArticles() {
     if (!cached) return false;
 
     const parsed = JSON.parse(cached);
-    if (!Array.isArray(parsed) || !parsed.length) return false;
+    if (!parsed || !Array.isArray(parsed.articles) || !parsed.articles.length) {
+      return false;
+    }
 
-    articles = parsed.filter(isPublished);
+    articles = parsed.articles.filter(isPublished);
     sortArticles();
     renderAll();
     setupBreakingNews();
 
-    return true;
+    return Number.isFinite(parsed.savedAt) &&
+      Date.now() - parsed.savedAt < ARTICLES_CACHE_TTL;
   } catch (error) {
     console.warn("Cache ya habari haikusomeka:", error);
     return false;
@@ -631,7 +636,7 @@ async function loadArticles() {
 
   articlesRequest = (async () => {
     try {
-      const snapshot = await getDocs(collection(db, "articles"));
+      const snapshot = await getCachedSnapshot(db, "articles", ARTICLES_CACHE_TTL);
 
       articles = snapshot.docs
         .map(doc => ({ __id:doc.id, ...doc.data() }))
@@ -640,7 +645,10 @@ async function loadArticles() {
       sortArticles();
 
       try {
-        localStorage.setItem(ARTICLES_CACHE_KEY, JSON.stringify(articles));
+        localStorage.setItem(ARTICLES_CACHE_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          articles
+        }));
       } catch (error) {
         console.warn("Cache haikuhifadhiwa:", error);
       }
@@ -1004,7 +1012,7 @@ async function loadVideoNews() {
 
   videosRequest = (async () => {
     try {
-      const snapshot = await getDocs(collection(db,"videos"));
+      const snapshot = await getCachedSnapshot(db,"videos");
 
       videos = snapshot.docs.map(doc => ({
         id:doc.id,
@@ -1304,8 +1312,7 @@ if (radioAudio && radioToggle && radioStatus) {
 renderDate();
 year.textContent = new Date().getFullYear();
 
-loadCachedArticles();
-loadArticles();
+if (!loadCachedArticles()) loadArticles();
 loadVideoNews();
 
 window.addEventListener("pageshow",event => {
@@ -1313,10 +1320,9 @@ window.addEventListener("pageshow",event => {
   year.textContent = new Date().getFullYear();
 
   if (event.persisted) {
-    loadCachedArticles();
-    loadArticles();
+    if (!loadCachedArticles()) loadArticles();
     loadVideoNews();
-      }
+  }
 });
 </script>
   <script type="module" src="assets/ads.js"></script>

@@ -1512,6 +1512,8 @@ header {
 
   <script type="module">
 
+    import { getCachedSnapshot } from "./assets/firestore-cache.js";
+
     import {
       initializeApp
     } from
@@ -2916,12 +2918,7 @@ header {
       try{
 
         const snapshot =
-          await getDocs(
-            collection(
-              db,
-              "articles"
-            )
-          );
+          await getCachedSnapshot(db, "articles");
 
 
         biasharaArticles =

@@ -1,0 +1,73 @@
+name: PR Preview Bundle
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check website scripts
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.attrs = None
+                  self.parts = []
+                  self.items = []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.attrs = dict(attrs)
+                      self.parts = []
+
+              def handle_data(self, data):
+                  if self.attrs is not None:
+                      self.parts.append(data)
+
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.attrs is not None:
+                      self.items.append((self.attrs, "".join(self.parts)))
+                      self.attrs = None
+
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          module_scripts = [body for attrs, body in parser.items if attrs.get("type") == "module" and body.strip()]
+          json_scripts = [body for attrs, body in parser.items if attrs.get("type") == "application/ld+json" and body.strip()]
+          if not module_scripts:
+              raise SystemExit("No JavaScript module found in index.html")
+          for i, body in enumerate(module_scripts, 1):
+              Path(f"/tmp/site-module-{i}.mjs").write_text(body, encoding="utf-8")
+          for body in json_scripts:
+              import json
+              json.loads(body)
+          print(f"Found {len(module_scripts)} module script(s); JSON-LD valid.")
+          PY
+          for file in /tmp/site-module-*.mjs; do
+            node --check "$file"
+          done
+
+      - name: Upload branch preview bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: binsoud-habari-pr-preview
+          path: .
+          if-no-files-found: error
+          retention-days: 3
