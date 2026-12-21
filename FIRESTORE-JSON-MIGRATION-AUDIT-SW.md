@@ -34,7 +34,7 @@ Branch hii imetokana na main commit `460f0d3b15397fe7af4c063b8621d63736a4e32f`. 
 - Articles zenye `pending`, `rejected`, status nyingine isiyoruhusiwa, au `isPublished:false` zinaondolewa. Status tupu inabaki kwa sababu baadhi ya kurasa za sasa huihesabu kuwa ya umma; kurasa zenye filter kali zaidi bado zinapaswa kutumia filter yao.
 - Videos hazichujwi kwa status, kulingana na sera ya sasa kwamba video zilizohifadhiwa na admin huonekana mara moja.
 - Audio bado inawakilishwa ndani ya `articles` na fields zake `audioUrl`/`imageUrl` zimehifadhiwa.
-- `functions/public-data-preview.test.js` ina majaribio ya status, audio, video, faragha, timestamp na duplicate IDs. Kuendesha: `node --test functions/public-data-preview.test.js` kutoka root ya repo.
+- `functions/public-data-preview.test.js` ina majaribio ya status, audio, video, faragha, timestamp, duplicate IDs na legacy display aliases zinazotumika na kurasa za umma. Allowlist imepanuliwa kwa aliases za picha, mwandishi, tarehe, audio na video; raw `html` haijajumuishwa kwa tahadhari ya usalama. Kuendesha: `node --test functions/public-data-preview.test.js` kutoka root ya repo.
 - Hizi ni helper na test tu; hakuna generator ya kusoma Firestore, hakuna JSON ya umma iliyochapishwa, na hakuna ukurasa wa umma uliobadilishwa. Majaribio bado yanahitaji kuendeshwa kwenye mazingira ya Node kabla ya kuendelea.
 
 ## Mpango salama wa utekelezaji
