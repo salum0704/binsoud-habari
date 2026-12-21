@@ -57,6 +57,7 @@ test("visibility policy keeps current explicit accepted statuses", () => {
     assert.equal(isPublicArticle({ status }), true);
   }
   assert.equal(isPublicArticle({ status: "pending" }), false);
+  assert.equal(isPublicArticle({ status: "published", published: false }), false);
 });
 
 test("legacy public presentation aliases survive the allowlist", () => {
