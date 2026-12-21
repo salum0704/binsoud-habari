@@ -27,3 +27,5 @@ jobs:
           node-version: "24"
       - name: Run isolated JSON helper tests
         run: node --test functions/public-data-preview.test.js
+      - name: Generate and validate sample-only JSON
+        run: node functions/generate-public-data-preview.js
