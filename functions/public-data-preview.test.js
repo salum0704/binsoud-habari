@@ -145,3 +145,18 @@ test("all supported date aliases preserve Firestore timestamp values", () => {
     assert.equal(result.videos[0][field], expected, field);
   }
 });
+
+
+test("plain date strings and numeric date values are preserved exactly", () => {
+  const result = buildPublicData({
+    articles: [{
+      id: "plain-dates",
+      date: "21/12/2026",
+      publishDate: "Tarehe 21 Desemba 2026",
+      publishedAt: 1797854400000
+    }]
+  });
+  assert.equal(result.articles[0].date, "21/12/2026");
+  assert.equal(result.articles[0].publishDate, "Tarehe 21 Desemba 2026");
+  assert.equal(result.articles[0].publishedAt, 1797854400000);
+});
