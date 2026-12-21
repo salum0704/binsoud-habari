@@ -411,10 +411,9 @@ async function loadArticles(){
       where("status","==","pending")
     );
 
-    const [pendingSnapshot,totalCount,pendingCount,publishedCount] = await Promise.all([
+    const [pendingSnapshot,totalCount,publishedCount] = await Promise.all([
       getDocs(pendingQuery),
       getCountFromServer(collection(db,"articles")),
-      getCountFromServer(pendingQuery),
       getCountFromServer(query(collection(db,"articles"),where("status","==","published")))
     ]);
 
@@ -422,7 +421,7 @@ async function loadArticles(){
     allArticles.sort((a,b)=>dateValue(b)-dateValue(a));
 
     document.getElementById("totalCount").textContent = totalCount.data().count;
-    document.getElementById("pendingCount").textContent = pendingCount.data().count;
+    document.getElementById("pendingCount").textContent = pendingSnapshot.size;
     document.getElementById("publishedCount").textContent = publishedCount.data().count;
 
     document.getElementById("dashboardArticles").innerHTML = allArticles.length
