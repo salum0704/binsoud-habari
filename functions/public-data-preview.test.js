@@ -97,7 +97,7 @@ test("legacy article fields and safe media object aliases are preserved", () => 
       text: "Maandishi",
       details: "Maelezo",
       createdBy: "Mhariri",
-      published: false,
+      published: true,
       category: ["Kitaifa", "Habari"],
       audio: { url: "https://example.test/audio.mp3", privateToken: "must-not-leak" },
       image: { src: "https://example.test/image.jpg", privateToken: "must-not-leak" }
