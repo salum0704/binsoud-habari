@@ -395,7 +395,7 @@ footer h3{margin-bottom:10px}
 import { getCachedSnapshot } from "./assets/firestore-cache.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs
+  getFirestore, collection
 } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -636,7 +636,7 @@ async function loadArticles() {
 
   articlesRequest = (async () => {
     try {
-      const snapshot = await getDocs(collection(db, "articles"));
+      const snapshot = await getCachedSnapshot(db, "articles", ARTICLES_CACHE_TTL);
 
       articles = snapshot.docs
         .map(doc => ({ __id:doc.id, ...doc.data() }))
