@@ -461,7 +461,7 @@ async function loadAllArticles(){
 
 async function refreshArticles(){
   allArticlesLoaded = false;
-  await refreshArticles();
+  await loadArticles();
   if(document.getElementById("all").classList.contains("active")){
     await loadAllArticles();
   }
