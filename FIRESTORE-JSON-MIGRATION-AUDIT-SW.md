@@ -1,0 +1,73 @@
+# Ukaguzi wa kabla ya kuhamia JSON — Binsoud Habari
+
+## Hali na mipaka
+
+Huu ni waraka wa ukaguzi tu. Hakuna mabadiliko yaliyofanywa kwenye HTML/JavaScript za uzalishaji, Firestore data, au Firestore Security Rules.
+
+Branch hii imetokana na main commit `460f0d3b15397fe7af4c063b8621d63736a4e32f`. Haipaswi kuunganishwa mpaka ukaguzi na majaribio yakamilike na mmiliki aidhinishe.
+
+## Kilichothibitishwa
+
+- Kurasa nyingi za umma hupakua collection nzima ya `articles` kupitia `getCachedSnapshot`, kisha kuchuja kwenye browser.
+- Homepage hupakua `articles` na pia `videos`.
+- `video.html` hupakua collection nzima ya `videos`; maelezo yake ya ndani yanasema hakuna sharti la `isPublished`. Hivyo video zilizohifadhiwa na admin zinapaswa kubaki zinaonekana kama ilivyo sasa.
+- `audio.html` husoma rekodi za audio kutoka `articles`, na hutambua `category === "audio"` pamoja na status `published` au status tupu.
+- Kurasa nyingine hazitumii kanuni moja ya status kwa usawa. Kwa mfano `search.html` huchuja `status === "published"`, ilhali homepage na baadhi ya kurasa hukubali status tupu.
+- `habari.html` hutafuta kwanza document kwa ID, kisha ina fallback ya kusoma collection nzima. Mabadiliko ya fallback yanahitaji tahadhari ili URL za zamani ziendelee kufanya kazi.
+- Workflow `.github/workflows/social-share-pages.yml` huendesha kila saa sita, husoma collections za Firestore, na hufanya push ya faili za `share/` kwenye branch inayotumika.
+- Script ya sasa ya social-share pages hufuta folda nzima ya `share/` kabla ya kuijenga upya. Kwa hiyo haipaswi kutumiwa kama msingi wa JSON bila kubadilishwa na kupimwa.
+
+## Hatari zinazopaswa kuepukwa
+
+1. Kutumia filter moja ya status kwa kila ukurasa kunaweza kuficha habari ambazo baadhi ya kurasa zinaonyesha sasa.
+2. Kuchukulia audio kama collection tofauti kutavunja mfumo uliopo; rekodi zake ziko ndani ya `articles`.
+3. Kuchuja video kwa `status === "published"` kunaweza kuficha video halali.
+4. Kuchapisha rekodi zote bila whitelist kunaweza kufichua taarifa za ndani kama `adminEmail` au `authorId`.
+5. Kuweka workflow inayofanya push moja kwa moja kwenye main kunaweza kupita utaratibu wa ukaguzi na idhini.
+6. Kuendesha export kamili mara kwa mara kunaweza kuongeza Firestore reads badala ya kuzipunguza.
+7. Kuondoa fallback ya Firestore kabla JSON haijathibitishwa kutafanya kurasa zishindwe pale faili la JSON linapokosekana au kuchelewa.
+
+## Mpango salama wa utekelezaji
+
+### Awamu ya 1 — mkataba wa data
+
+- Tengeneza whitelist ya fields za umma kwa articles na videos.
+- Hifadhi document ID, tarehe, title, category, maelezo, picha, na fields nyingine ambazo UI inazitumia kweli.
+- Usijumuishe fields za akaunti, utawala, siri, au metadata zisizohitajika.
+- Hifadhi tabia tofauti za status kwa kila aina ya maudhui; usibuni sheria mpya ya uchapishaji.
+
+### Awamu ya 2 — JSON ya majaribio bila kubadilisha kurasa
+
+- Tengeneza generator inayotoa JSON kwenye folda tofauti, bila kufuta `share/` wala kubadilisha faili za sasa.
+- Ongeza ukaguzi wa schema, idadi ya rekodi, duplicate IDs, tarehe, na JSON validity.
+- Usiiunganishe na workflow inayopush main moja kwa moja.
+- Tumia data ya mfano iliyosanifiwa kwa majaribio; usihitaji service-account secret ndani ya chat.
+
+### Awamu ya 3 — majaribio ya browser
+
+- Linganisha matokeo ya JSON dhidi ya Firestore kwenye homepage, kategoria, search, audio, video na habari moja moja.
+- Jaribu habari yenye status tupu, published, pending, pamoja na video ya kawaida.
+- Jaribu ID za zamani, rekodi zilizofutwa, na cache iliyokwisha muda.
+- Dumisha fallback ya sasa mpaka matokeo yathibitishwe.
+
+### Awamu ya 4 — uhamishaji wa hatua kwa hatua
+
+- Hamisha ukurasa mmoja tu kwanza kwenye branch ya majaribio.
+- Linganisha idadi na maudhui kabla/baada.
+- Ongeza ukurasa mwingine baada ya majaribio kupita.
+- Main na Firebase Rules zibaki bila kuguswa mpaka kuwe na idhini ya wazi.
+
+## Vigezo vya kukubali
+
+- Hakuna habari iliyochapishwa inayopotea au kubadilika bila sababu.
+- Hakuna habari pending inayovuja kwenye JSON ya umma.
+- Video zote zinazotakiwa kuonekana bado zinaonekana.
+- Audio zinaendelea kupatikana kutoka `articles`.
+- Utafutaji na viungo vya habari za zamani vinaendelea kufanya kazi.
+- JSON haijumuishi `adminEmail`, `authorId`, au taarifa nyingine za ndani.
+- Generator ikishindwa, faili zilizopo za uzalishaji hazifutwi.
+- Hakuna push/merge ya main bila idhini ya mmiliki.
+
+## Uamuzi wa sasa
+
+Hakuna mabadiliko ya uzalishaji yanayopendekezwa katika hatua hii. Kwanza kamilisha mkataba wa data na JSON generator ya majaribio; usibadilishe readers wa umma mpaka ulinganisho wa matokeo ukamilike.
