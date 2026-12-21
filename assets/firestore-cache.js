@@ -36,7 +36,26 @@ export async function getCachedSnapshot(db, collectionName, ttl = DEFAULT_TTL) {
   try {
     const raw = localStorage.getItem(key);
     if (raw) {
-      const parsed = JSON.parse(raw);
+      const parsed = JSON.parse(raw, (key, value) => {
+        if (
+          value &&
+          typeof value === "object" &&
+          typeof value.seconds === "number" &&
+          typeof value.nanoseconds === "number" &&
+          (value.type === "firestore/timestamp/1.0" || Object.keys(value).length <= 3)
+        ) {
+          const seconds = value.seconds;
+          const nanoseconds = value.nanoseconds;
+          return {
+            seconds,
+            nanoseconds,
+            toMillis() {
+              return seconds * 1000 + nanoseconds / 1000000;
+            }
+          };
+        }
+        return value;
+      });
       if (parsed && Array.isArray(parsed.rows)) {
         cachedRows = parsed.rows;
         savedAt = Number(parsed.savedAt) || 0;
