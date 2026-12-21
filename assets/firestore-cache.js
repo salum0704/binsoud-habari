@@ -51,6 +51,9 @@ export async function getCachedSnapshot(db, collectionName, ttl = DEFAULT_TTL) {
             nanoseconds,
             toMillis() {
               return seconds * 1000 + nanoseconds / 1000000;
+            },
+            toDate() {
+              return new Date(seconds * 1000 + nanoseconds / 1000000);
             }
           };
         }
