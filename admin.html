@@ -294,6 +294,9 @@ import {
 import {
   getFirestore,
   collection,
+  query,
+  where,
+  getCountFromServer,
   getDocs,
   getDoc,
   doc,
@@ -399,34 +402,68 @@ function articleCard(article){
   `;
 }
 
+let allArticlesLoaded = false;
+
 async function loadArticles(){
   try{
-    const snapshot = await getDocs(collection(db,"articles"));
-    allArticles = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    const pendingQuery = query(
+      collection(db,"articles"),
+      where("status","==","pending")
+    );
+
+    const [pendingSnapshot,totalCount,pendingCount,publishedCount] = await Promise.all([
+      getDocs(pendingQuery),
+      getCountFromServer(collection(db,"articles")),
+      getCountFromServer(pendingQuery),
+      getCountFromServer(query(collection(db,"articles"),where("status","==","published")))
+    ]);
+
+    allArticles = pendingSnapshot.docs.map(d=>({id:d.id,...d.data()}));
     allArticles.sort((a,b)=>dateValue(b)-dateValue(a));
 
-    const pending = allArticles.filter(a=>a.status==="pending");
-    const published = allArticles.filter(a=>a.status==="published");
+    document.getElementById("totalCount").textContent = totalCount.data().count;
+    document.getElementById("pendingCount").textContent = pendingCount.data().count;
+    document.getElementById("publishedCount").textContent = publishedCount.data().count;
 
-    document.getElementById("totalCount").textContent = allArticles.length;
-    document.getElementById("pendingCount").textContent = pending.length;
-    document.getElementById("publishedCount").textContent = published.length;
-
-    document.getElementById("dashboardArticles").innerHTML = pending.length
-      ? pending.slice(0,10).map(articleCard).join("")
+    document.getElementById("dashboardArticles").innerHTML = allArticles.length
+      ? allArticles.slice(0,10).map(articleCard).join("")
       : '<div class="empty">Hakuna habari inayosubiri.</div>';
 
-    document.getElementById("pendingArticles").innerHTML = pending.length
-      ? pending.map(articleCard).join("")
-      : '<div class="empty">Hakuna habari inayosubiri.</div>';
-
-    document.getElementById("allArticles").innerHTML = allArticles.length
+    document.getElementById("pendingArticles").innerHTML = allArticles.length
       ? allArticles.map(articleCard).join("")
-      : '<div class="empty">Hakuna habari.</div>';
+      : '<div class="empty">Hakuna habari inayosubiri.</div>';
 
     attachArticleButtons();
   }catch(error){
     showError(error);
+  }
+}
+
+async function loadAllArticles(){
+  if(allArticlesLoaded) return;
+  const container = document.getElementById("allArticles");
+  container.innerHTML = '<div class="loading">Inapakia habari zote...</div>';
+  try{
+    const snapshot = await getDocs(collection(db,"articles"));
+    const articles = snapshot.docs.map(d=>({id:d.id,...d.data()}));
+    articles.sort((a,b)=>dateValue(b)-dateValue(a));
+    allArticles = articles;
+    container.innerHTML = articles.length
+      ? articles.map(articleCard).join("")
+      : '<div class="empty">Hakuna habari.</div>';
+    allArticlesLoaded = true;
+    attachArticleButtons();
+  }catch(error){
+    showError(error);
+    container.innerHTML = '<div class="empty">Imeshindikana kupakia habari zote.</div>';
+  }
+}
+
+async function refreshArticles(){
+  allArticlesLoaded = false;
+  await refreshArticles();
+  if(document.getElementById("all").classList.contains("active")){
+    await loadAllArticles();
   }
 }
 
@@ -447,7 +484,7 @@ function attachArticleButtons(){
           reviewedAt:serverTimestamp(),
           reviewedBy:currentUser.uid
         });
-        await loadArticles();
+        await refreshArticles();
       }catch(error){showError(error);}
     });
   });
@@ -461,7 +498,7 @@ function attachArticleButtons(){
           reviewedAt:serverTimestamp(),
           reviewedBy:currentUser.uid
         });
-        await loadArticles();
+        await refreshArticles();
       }catch(error){showError(error);}
     });
   });
@@ -471,7 +508,7 @@ function attachArticleButtons(){
       if(!confirm("Una uhakika unataka kufuta habari hii? Kitendo hiki hakiwezi kurudishwa.")) return;
       try{
         await deleteDoc(doc(db,"articles",btn.dataset.id));
-        await loadArticles();
+        await refreshArticles();
       }catch(error){showError(error);}
     });
   });
@@ -507,7 +544,7 @@ document.getElementById("editForm").addEventListener("submit",async e=>{
       updatedBy:currentUser.uid
     });
     document.getElementById("editModal").classList.remove("show");
-    await loadArticles();
+    await refreshArticles();
     alert("Habari imehaririwa.");
   }catch(error){showError(error);}
 });
@@ -530,14 +567,15 @@ document.getElementById("articleForm").addEventListener("submit",async e=>{
       })
     });
     e.target.reset();
-    await loadArticles();
+    await refreshArticles();
     alert("Habari imeongezwa na kuchapishwa.");
   }catch(error){showError(error);}
 });
 
 async function loadWriters(){
   try{
-    const snapshot = await getDocs(collection(db,"users"));
+    const writersQuery = query(collection(db,"users"),where("role","==","writer"));
+    const snapshot = await getDocs(writersQuery);
     const writers = snapshot.docs
       .map(d=>({id:d.id,...d.data()}))
       .filter(u=>u.role==="writer");
@@ -1015,6 +1053,10 @@ document.querySelectorAll(".tab").forEach(tab=>{
     tab.classList.add("active");
 
     document.getElementById(tab.dataset.tab).classList.add("active");
+
+    if(tab.dataset.tab === "all"){
+      loadAllArticles();
+    }
 
   });
 
