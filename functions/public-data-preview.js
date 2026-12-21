@@ -5,20 +5,25 @@
  */
 
 const ARTICLE_FIELDS = [
-  "title", "headline", "heading", "intro", "content", "description",
-  "excerpt", "summary", "shortDescription", "caption", "category",
-  "categoryName", "category_name", "categories", "kategoria", "kategoriaName",
-  "newsCategory", "news_category", "section", "sectionName", "section_name",
-  "image", "imageUrl", "imageURL", "image_url", "imageLink", "featuredImage",
-  "featured_image", "cover", "coverImage", "coverUrl", "photo", "photoURL",
-  "photoUrl", "picture", "pictureUrl", "img", "thumbnail", "thumbnailURL",
-  "thumbnailUrl", "urlImage", "author", "authorName", "byline", "reporter",
-  "writer", "status", "isPublished", "date", "publishDate", "publishedAt",
+  "title", "headline", "heading", "name", "intro", "content", "body",
+  "article", "text", "details", "description", "excerpt", "summary",
+  "shortDescription", "caption", "category", "categoryName", "category_name",
+  "categories", "kategoria", "kategoriaName", "newsCategory", "news_category",
+  "section", "sectionName", "section_name", "image", "imageUrl", "imageURL",
+  "image_url", "imageLink", "featuredImage", "featured_image", "cover",
+  "coverImage", "coverUrl", "photo", "photoURL", "photoUrl", "picture",
+  "pictureUrl", "img", "thumbnail", "thumbnailURL", "thumbnailUrl", "urlImage",
+  "author", "authorName", "byline", "reporter", "writer", "createdBy",
+  "status", "isPublished", "published", "date", "publishDate", "publishedAt",
   "createdAt", "created_at", "updatedAt", "timestamp", "readTime", "read_time",
-  "readingTime", "audioUrl", "audioURL", "audio_url", "audioLink", "audio_link",
-  "audioTopic", "videoUrl", "videoURL", "video_url", "videoLink", "video_link",
-  "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl", "youtube_id",
-  "videoId", "video_id"
+  "readingTime", "audioUrl", "audioURL", "audio_url", "audio", "audioLink",
+  "audio_link", "audioFile", "audioFileUrl", "audioFileURL", "audioSrc",
+  "audioSource", "soundUrl", "sound", "podcastUrl", "podcast", "audioTopic",
+  "videoUrl", "videoURL", "video_url", "video", "videoLink", "video_link",
+  "videoFile", "videoFileUrl", "videoFileURL", "videoSrc", "videoSource",
+  "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl", "youtube", "youtube_id",
+  "videoId", "video_id", "mediaUrl", "mediaURL", "media_url", "fileUrl",
+  "fileURL", "file_url", "downloadURL", "downloadUrl", "attachmentUrl"
 ];
 
 const VIDEO_FIELDS = [
@@ -71,6 +76,25 @@ function cleanRecord(record, fields) {
       result[field] = timestampToIso(value);
     } else if (value == null || ["string", "number", "boolean"].includes(typeof value)) {
       result[field] = value;
+    } else if (["category", "categoryName", "category_name", "categories", "kategoria",
+      "kategoriaName", "newsCategory", "news_category", "section", "sectionName",
+      "section_name"].includes(field) && Array.isArray(value)) {
+      result[field] = value.filter(item => typeof item === "string");
+    } else if (typeof value === "object" && [
+      "image", "imageUrl", "imageURL", "image_url", "imageLink", "featuredImage",
+      "featured_image", "cover", "coverImage", "coverUrl", "photo", "photoURL",
+      "photoUrl", "picture", "pictureUrl", "img", "thumbnail", "thumbnailURL",
+      "thumbnailUrl", "urlImage", "audioUrl", "audioURL", "audio_url", "audio",
+      "audioLink", "audio_link", "audioFile", "audioFileUrl", "audioFileURL",
+      "audioSrc", "audioSource", "soundUrl", "sound", "podcastUrl", "podcast",
+      "videoUrl", "videoURL", "video_url", "video", "videoLink", "video_link",
+      "videoFile", "videoFileUrl", "videoFileURL", "videoSrc", "videoSource",
+      "youtubeURL", "youtubeUrl", "youtube", "mediaUrl", "mediaURL", "media_url",
+      "fileUrl", "fileURL", "file_url", "downloadURL", "downloadUrl", "attachmentUrl",
+      "poster", "url"
+    ].includes(field)) {
+      const mediaUrl = value.url || value.downloadURL || value.downloadUrl || value.src;
+      if (typeof mediaUrl === "string") result[field] = mediaUrl;
     }
   }
   return result;
