@@ -878,36 +878,7 @@ async function loadVideos(){
                         class="video-card"
                     >
 
-                        <video
-                            controls
-                            playsinline
-                            preload="metadata"
-                            ${
-                                video.thumbnail
-                                ?
-                                `poster="${escapeHtml(
-                                    video.thumbnail
-                                )}"`
-                                :
-                                ""
-                            }
-                        >
-
-                            <source
-                                src="${escapeHtml(
-                                    video.videoUrl ||
-                                    ""
-                                )}"
-                                type="video/mp4"
-                            >
-
-                            Kivinjari chako
-                            hakiwezi kucheza video.
-
-                        </video>
-
-
-                        <div
+<div
                             class="video-content"
                         >
 

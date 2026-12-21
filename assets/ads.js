@@ -116,7 +116,8 @@ function mediaMarkup(ad, label) {
     if (youtubeId) {
       media = `
         <iframe
-          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&mute=1&loop=1&playlist=${encodeURIComponent(youtubeId)}"
+          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?mute=1&loop=1&playlist=${encodeURIComponent(youtubeId)}"
+          loading="lazy"
           title="${escapeHtml(ad.title || label)}"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowfullscreen>
@@ -125,12 +126,11 @@ function mediaMarkup(ad, label) {
     } else {
       media = `
         <video
-          autoplay
           muted
           loop
           playsinline
           controls
-          preload="auto">
+          preload="none">
           <source src="${escapeHtml(video)}" type="video/mp4">
         </video>
       `;
@@ -189,13 +189,10 @@ function renderSlot(element, ads, placement, label) {
   if (videoElement) {
     videoElement.muted = true;
     videoElement.defaultMuted = true;
-    videoElement.autoplay = true;
+    videoElement.autoplay = false;
     videoElement.playsInline = true;
     videoElement.loop = true;
 
-    videoElement.play().catch(error => {
-      console.log("Autoplay imezuiwa na browser:", error);
-    });
   }
 }
 
