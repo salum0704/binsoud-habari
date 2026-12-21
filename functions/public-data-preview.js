@@ -5,14 +5,32 @@
  */
 
 const ARTICLE_FIELDS = [
-  "title", "intro", "content", "category", "image", "imageUrl",
-  "author", "status", "isPublished", "date", "createdAt", "updatedAt",
-  "audioUrl", "videoUrl", "description"
+  "title", "headline", "heading", "intro", "content", "description",
+  "excerpt", "summary", "shortDescription", "caption", "category",
+  "categoryName", "category_name", "categories", "kategoria", "kategoriaName",
+  "newsCategory", "news_category", "section", "sectionName", "section_name",
+  "image", "imageUrl", "imageURL", "image_url", "imageLink", "featuredImage",
+  "featured_image", "cover", "coverImage", "coverUrl", "photo", "photoURL",
+  "photoUrl", "picture", "pictureUrl", "img", "thumbnail", "thumbnailURL",
+  "thumbnailUrl", "urlImage", "author", "authorName", "byline", "reporter",
+  "writer", "status", "isPublished", "date", "publishDate", "publishedAt",
+  "createdAt", "created_at", "updatedAt", "timestamp", "readTime", "read_time",
+  "readingTime", "audioUrl", "audioURL", "audio_url", "audioLink", "audio_link",
+  "audioTopic", "videoUrl", "videoURL", "video_url", "videoLink", "video_link",
+  "youtubeID", "youtubeId", "youtubeURL", "youtubeUrl", "youtube_id",
+  "videoId", "video_id"
 ];
 
 const VIDEO_FIELDS = [
-  "title", "category", "author", "description", "thumbnail",
-  "videoUrl", "date", "createdAt", "updatedAt"
+  "title", "headline", "description", "intro", "content", "category",
+  "categoryName", "category_name", "author", "authorName", "byline", "reporter",
+  "date", "publishDate", "publishedAt", "createdAt", "created_at", "updatedAt",
+  "timestamp", "thumbnail", "thumbnailUrl", "thumbnailURL", "image", "imageUrl",
+  "imageURL", "image_url", "poster", "videoUrl", "videoURL", "video_url",
+  "videoLink", "video_link", "youtubeID", "youtubeId", "youtubeURL",
+  "youtubeUrl", "youtube_id", "videoId", "video_id", "mediaUrl", "mediaURL",
+  "media_url", "fileUrl", "fileURL", "file_url", "downloadUrl", "downloadURL",
+  "download_url", "url"
 ];
 
 const PUBLIC_STATUSES = new Set(["published", "publish", "active", "live", "true"]);
