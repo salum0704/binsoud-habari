@@ -2,10 +2,12 @@ import { collection, getDocs } from "https://www.gstatic.com/firebasejs/12.16.0/
 
 /*
  * Shared browser cache for public Firestore collections.
- * Fresh data is reused for 3 minutes; expired cache is refreshed.
+ * Fresh data is reused for 15 minutes to reduce repeated Firestore reads.
+ * Concurrent refreshes in the same page share one Firestore request.
  * If refresh fails, the last saved copy is returned when available.
  */
-const DEFAULT_TTL = 3 * 60 * 1000;
+const DEFAULT_TTL = 15 * 60 * 1000;
+const pendingRequests = new Map();
 const CACHE_PREFIX = "binsoud_habari_firestore_cache_v1:";
 
 function makeSnapshot(rows) {
@@ -73,22 +75,32 @@ export async function getCachedSnapshot(db, collectionName, ttl = DEFAULT_TTL) {
   }
 
   try {
-    const snapshot = await getDocs(collection(db, collectionName));
-    const rows = snapshot.docs.map(doc => ({
-      id: doc.id,
-      data: doc.data()
-    }));
+    let request = pendingRequests.get(key);
+    if (!request) {
+      request = getDocs(collection(db, collectionName))
+        .then(snapshot => {
+          const rows = snapshot.docs.map(doc => ({
+            id: doc.id,
+            data: doc.data()
+          }));
 
-    try {
-      localStorage.setItem(key, JSON.stringify({
-        savedAt: Date.now(),
-        rows
-      }));
-    } catch (error) {
-      console.warn("Cache haikuweza kuhifadhiwa:", collectionName, error);
+          try {
+            localStorage.setItem(key, JSON.stringify({
+              savedAt: Date.now(),
+              rows
+            }));
+          } catch (error) {
+            console.warn("Cache haikuweza kuhifadhiwa:", collectionName, error);
+          }
+
+          return rows;
+        })
+        .finally(() => pendingRequests.delete(key));
+
+      pendingRequests.set(key, request);
     }
 
-    return makeSnapshot(rows);
+    return makeSnapshot(await request);
   } catch (error) {
     if (cachedRows) {
       console.warn("Firestore haipatikani; tunatumia cache ya zamani:", collectionName);
