@@ -92,3 +92,20 @@ test("inaunganisha maombi yanayoendelea ya collection moja", async () => {
   assert.equal(one, two);
   assert.equal(calls, 2);
 });
+
+test("inatatua baseUrl ya JSON kulingana na eneo la module", async () => {
+  const seen = [];
+  const { fetchImpl } = fakeFetch({
+    "manifest.json": manifest,
+    "articles.json": [{ id: "a1" }]
+  });
+  const reader = createPublicJsonReader({
+    baseUrl: "../preview-data/",
+    fetchImpl: async (url, options) => {
+      seen.push(new URL(url).pathname);
+      return fetchImpl(url, options);
+    }
+  });
+  await reader.load("articles");
+  assert.ok(seen.every(path => path.includes("/preview-data/")));
+});
