@@ -84,3 +84,27 @@ Branch hii imetokana na main commit `460f0d3b15397fe7af4c063b8621d63736a4e32f`. 
 ## Uamuzi wa sasa
 
 Hakuna mabadiliko ya uzalishaji yanayopendekezwa katika hatua hii. Kwanza kamilisha mkataba wa data na JSON generator ya majaribio; usibadilishe readers wa umma mpaka ulinganisho wa matokeo ukamilike.
+
+
+## Ukaguzi wa njia ya kuunganisha JSON na tovuti
+
+Ukaguzi wa ziada wa faili za `main` umeonyesha mambo yafuatayo:
+
+- `assets/firestore-cache.js` bado hufanya `getDocs(collection(...))` kwa collection nzima pale cache ya browser inapokosekana au ku-expire. Hii ndiyo tabia tunayotaka kuondoa hatua kwa hatua baada ya JSON kuthibitishwa.
+- `functions/generate-share-pages.js` si generator salama ya JSON ya umma. Inasoma collections zote, inaandika ndani ya `share/`, na hutumia filter moja ya `isPublished` kwa articles na videos. Hilo halilingani na sera ya sasa ya video kwamba kila video iliyohifadhiwa na admin huonekana mara moja.
+- Workflow `.github/workflows/social-share-pages.yml` ina ruhusa ya `contents: write`, huendesha kwa ratiba ya kila saa sita, na mwisho hufanya `git push` kwenye branch iliyo-checkout. Kwa hiyo haitatumika kama msingi wa workflow mpya ya JSON; hatuta-run au kuibadilisha kwa kazi hii.
+- Repo ina `functions/package.json` na Firebase Admin SDK, lakini hakuna sababu ya kuongeza Firebase reads kwa kila mgeni. Data ya JSON inapaswa kuzalishwa upande wa server kwa ratiba inayodhibitiwa, kisha kutolewa kama faili tuli kupitia hosting/CDN.
+- Tovuti ya sasa hutumia GitHub Pages URL. `firebase.json` ni mipangilio ya Firebase Hosting na haithibitishi kuwa GitHub Pages inatumia Firebase Hosting. Kwa hiyo hatua ya kwanza ya integration itakuwa preview ya static files kwenye branch, si kubadili hosting provider.
+
+### Muundo unaopendekezwa kwa awamu ya majaribio
+
+1. Tengeneza faili tofauti za public data, kwa mfano `data/articles.json`, `data/videos.json` na `data/manifest.json`; usitumie folda ya `share/`.
+2. Generator itumie allowlist iliyopimwa, ihifadhi sera tofauti za article/video, na iandike kwanza kwenye temporary directory kabla ya kubadilisha output.
+3. Kila JSON iwe na `generatedAt`, schema version na counts ili browser iweze kuthibitisha kama data imekamilika.
+4. Browser reader mpya itaanza kama module tofauti kwenye branch ya preview. Itajaribu JSON kwanza, lakini itaendelea na reader ya Firestore kama fallback mpaka browser tests na comparison zikamilike.
+5. Usifanye scheduled workflow yenye push ya moja kwa moja kwenye `main`. Kwanza jaribu workflow ya manual kwenye branch ya preview, bila kuendesha export halisi wala kuhitaji secrets kwenye chat.
+6. Baada ya data halisi kuthibitishwa, pima idadi ya reads na ulinganishe homepage, categories, search, audio, video na article details kabla ya kuomba idhini ya merge.
+
+### Kizuizi cha sasa
+
+Hakuna export ya Firestore halisi iliyofanyika. Hatuna ushahidi wa kutosha kuthibitisha field shapes zote, idadi ya data, au kama URL za media zinakuja kama strings au objects. Kwa hiyo hakuna reader wa umma aliyebadilishwa, na hakuna ahadi kwamba quota tayari imetatuliwa.
