@@ -1,0 +1,11 @@
+[
+  {
+    "id": "sample-video-no-status",
+    "title": "Video ya mfano bila status",
+    "category": "Habari",
+    "author": "Mwandishi wa Video",
+    "description": "Video inabaki public bila status.",
+    "thumbnail": "https://example.test/video.jpg",
+    "videoUrl": "https://example.test/video.mp4"
+  }
+]

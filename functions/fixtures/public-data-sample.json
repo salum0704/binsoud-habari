@@ -1,0 +1,55 @@
+{
+  "articles": [
+    {
+      "id": "sample-article-published",
+      "title": "Mfano wa habari iliyochapishwa",
+      "intro": "Huu ni utangulizi wa majaribio.",
+      "content": "Maudhui ya mfano kwa majaribio ya ndani.",
+      "category": "Kitaifa",
+      "image": "https://example.test/habari.jpg",
+      "author": "Mwandishi wa Mfano",
+      "status": "published",
+      "createdAt": {
+        "seconds": 1797800000,
+        "nanoseconds": 0
+      },
+      "adminEmail": "private@example.test",
+      "authorId": "private-user-id"
+    },
+    {
+      "id": "sample-article-blank-status",
+      "title": "Mfano wa status tupu",
+      "content": "Status tupu inaruhusiwa kwenye baadhi ya kurasa za sasa.",
+      "category": "Makala",
+      "status": "",
+      "date": "22 Desemba 2026"
+    },
+    {
+      "id": "sample-article-pending",
+      "title": "Hii haipaswi kuwa public",
+      "status": "pending",
+      "adminEmail": "private@example.test"
+    },
+    {
+      "id": "sample-audio",
+      "title": "Audio ya mfano",
+      "category": "Audio",
+      "status": "published",
+      "audioUrl": "https://example.test/audio.mp3",
+      "imageUrl": "https://example.test/audio-cover.jpg",
+      "author": "Mwandishi wa Audio"
+    }
+  ],
+  "videos": [
+    {
+      "id": "sample-video-no-status",
+      "title": "Video ya mfano bila status",
+      "category": "Habari",
+      "author": "Mwandishi wa Video",
+      "description": "Video inabaki public bila status.",
+      "thumbnail": "https://example.test/video.jpg",
+      "videoUrl": "https://example.test/video.mp4",
+      "adminEmail": "private@example.test"
+    }
+  ]
+}
