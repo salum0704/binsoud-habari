@@ -5,14 +5,15 @@
  */
 
 export function createPublicJsonReader({
-  baseUrl = "./data-preview-sample/",
+  baseUrl = "../data-preview-sample/",
   fetchImpl = (...args) => fetch(...args)
 } = {}) {
   const lastGood = new Map();
   const pending = new Map();
+  const dataBaseUrl = new URL(baseUrl, import.meta.url);
 
   async function requestJson(path) {
-    const response = await fetchImpl(new URL(path, new URL(baseUrl, "https://preview.invalid/")).href, {
+    const response = await fetchImpl(new URL(path, dataBaseUrl).href, {
       cache: "no-store",
       headers: { Accept: "application/json" }
     });
