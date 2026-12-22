@@ -11,6 +11,8 @@ on:
       - "functions/public-data-preview.js"
       - "functions/public-data-preview.test.js"
       - "functions/public-json-preview-reader.test.mjs"
+      - "functions/public-json-preview-page.test.mjs"
+      - "json-preview.html"
       - "assets/public-json-preview.mjs"
       - ".github/workflows/json-preview-tests.yml"
 
@@ -28,6 +30,6 @@ jobs:
         with:
           node-version: "24"
       - name: Run isolated JSON helper tests
-        run: node --test functions/public-data-preview.test.js functions/public-json-preview-reader.test.mjs
+        run: node --test functions/public-data-preview.test.js functions/public-json-preview-reader.test.mjs functions/public-json-preview-page.test.mjs
       - name: Generate and validate sample-only JSON
         run: node functions/generate-public-data-preview.js
