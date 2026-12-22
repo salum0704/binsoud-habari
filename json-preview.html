@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Binsoud Habari — Jaribio la JSON</title>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#17202a;background:#f3f6fa}
+    body{margin:0}.wrap{max-width:980px;margin:auto;padding:24px}
+    header{background:#063b70;color:white;padding:22px;border-radius:12px}
+    .notice{margin:18px 0;padding:14px;background:#fff4d6;border-left:4px solid #d18a00;border-radius:6px}
+    .meta{color:#526477;font-size:14px;margin:14px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+    article{background:white;padding:16px;border:1px solid #dce4ed;border-radius:10px}
+    h1{margin:0 0 6px;font-size:24px}h2{font-size:18px;margin:24px 0 10px}
+    h3{margin:0 0 8px;font-size:17px}.kind{font-size:12px;text-transform:uppercase;color:#0757a6;font-weight:bold}
+    .muted{color:#65758a;font-size:13px}#status{font-weight:bold}
+    footer{margin-top:24px;color:#65758a;font-size:13px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>BINSOUD HABARI</h1>
+      <p>Ukaguzi wa kusoma habari kutoka JSON</p>
+    </header>
+    <div class="notice"><strong>UKURASA WA MAJARIBIO TU.</strong> Maudhui hapa ni data ya mfano, si habari halisi. Ukurasa huu hauunganishwi na Firestore na hauathiri tovuti ya moja kwa moja.</div>
+    <p id="status" role="status">Inapakia data ya mfano…</p>
+    <p class="meta" id="meta"></p>
+    <h2>Habari na makala</h2>
+    <section class="grid" id="articles"></section>
+    <h2>Video</h2>
+    <section class="grid" id="videos"></section>
+    <footer>Jaribio la JSON — hakuna data ya akaunti au taarifa za siri inayopaswa kuonekana hapa.</footer>
+  </main>
+  <script type="module">
+    import { createPublicJsonReader } from "./assets/public-json-preview.mjs";
+    const reader = createPublicJsonReader({ baseUrl: "./preview-data/" });
+    const text = (value) => String(value ?? "");
+    function render(target, rows, kind) {
+      const root = document.getElementById(target);
+      root.replaceChildren();
+      for (const row of rows) {
+        const card = document.createElement("article");
+        const label = document.createElement("p");
+        label.className = "kind";
+        label.textContent = kind + (row.category ? " · " + text(row.category) : "");
+        const title = document.createElement("h3");
+        title.textContent = text(row.title || row.headline || row.name || "Bila kichwa");
+        const summary = document.createElement("p");
+        summary.textContent = text(row.intro || row.description || row.excerpt || row.content || "Hakuna maelezo.");
+        const id = document.createElement("p");
+        id.className = "muted";
+        id.textContent = "ID ya mfano: " + text(row.id);
+        card.append(label, title, summary, id);
+        root.append(card);
+      }
+    }
+    try {
+      const [articles, videos] = await Promise.all([reader.load("articles"), reader.load("videos")]);
+      render("articles", articles.rows, "Habari");
+      render("videos", videos.rows, "Video");
+      document.getElementById("meta").textContent =
+        "JSON imetengenezwa: " + new Date(articles.generatedAt).toLocaleString("sw-TZ") +
+        " · Habari: " + articles.rows.length + " · Video: " + videos.rows.length;
+      document.getElementById("status").textContent = "Mafaili ya JSON yamesomwa na kuthibitishwa.";
+    } catch (error) {
+      document.getElementById("status").textContent = "Jaribio limesimama: " + text(error.message);
+    }
+  </script>
+</body>
+</html>
