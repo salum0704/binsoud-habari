@@ -24,5 +24,5 @@ test("ukurasa unasoma na kuonyesha articles pamoja na videos", () => {
 });
 
 test("ukurasa wa majaribio hauingizi Firebase au kubadilisha data", () => {
-  assert.doesNotMatch(html, /(?:import\\s+[^;]*(?:firebase|firestore)|from\\s+["\x27](?:firebase|firebase-admin)|\\b(?:setDoc|addDoc|updateDoc|deleteDoc)\\s*\\()/i);
+  assert.doesNotMatch(html, /(?:import\s+[^;]*(?:firebase|firestore)|from\s+["'](?:firebase|firebase-admin)|\b(?:setDoc|addDoc|updateDoc|deleteDoc)\s*\()/i);
 });
