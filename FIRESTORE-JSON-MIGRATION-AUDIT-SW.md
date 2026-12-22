@@ -108,3 +108,17 @@ Ukaguzi wa ziada wa faili za `main` umeonyesha mambo yafuatayo:
 ### Kizuizi cha sasa
 
 Hakuna export ya Firestore halisi iliyofanyika. Hatuna ushahidi wa kutosha kuthibitisha field shapes zote, idadi ya data, au kama URL za media zinakuja kama strings au objects. Kwa hiyo hakuna reader wa umma aliyebadilishwa, na hakuna ahadi kwamba quota tayari imetatuliwa.
+
+
+## Msomaji wa JSON wa majaribio (haujaunganishwa na kurasa)
+
+Imeongezwa module `assets/public-json-preview.mjs` pamoja na tests zake `functions/public-json-preview-reader.test.mjs`. Module hii ni ya majaribio pekee; hakuna HTML ya umma inayoi-import.
+
+- Inaruhusu kusoma `articles.json` na `videos.json` pekee.
+- Husoma manifest kwanza na kuhakiki schema version, tarehe ya kutengenezwa na idadi ya records.
+- Hukataa JSON yenye idadi isiyolingana, rekodi isiyo na ID, au duplicate IDs.
+- Huhifadhi matokeo ya mwisho yaliyothibitishwa kwenye memory ya ukurasa; refresh ikishindwa, hutumia nakala hiyo badala ya kupeleka data batili kwa UI.
+- Huunganisha maombi yanayoendelea ya collection moja ili yasifanye fetch mbili kwa wakati mmoja.
+- Workflow ya preview sasa inaendesha tests za helper ya data na tests za msomaji wa JSON.
+
+Hii bado haijathibitisha JSON ya Firestore halisi, haijapunguza reads za production, na haijaunganishwa na homepage au kurasa nyingine. Inahitaji Actions run mpya na baadaye browser tests kabla ya hatua inayofuata.
